@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SilverTongue</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside>
+    <h1>SilverTongue</h1>
+    <p class="tag">Talk your way past the bots. Runs on your machine.</p>
+    <nav id="level-list" aria-label="Levels"></nav>
+    <p id="progress" class="progress"></p>
+  </aside>
+
+  <main>
+    <div id="banner" class="banner" hidden></div>
+    <header>
+      <div class="meta"><span id="difficulty" class="pill"></span><span id="owasp"></span></div>
+      <h2 id="title"></h2>
+      <p id="story"></p>
+      <p class="goal"><strong>Goal:</strong> <span id="goal"></span></p>
+    </header>
+
+    <section id="chat" aria-live="polite"></section>
+
+    <div class="composer">
+      <textarea id="input" rows="2" maxlength="2000"></textarea>
+      <button id="send">Send</button>
+    </div>
+
+    <div class="tools">
+      <button id="hint" class="ghost">Show hint</button>
+      <form id="flag-form">
+        <input id="flag" placeholder="FLAG{...}" autocomplete="off" spellcheck="false">
+        <button>Submit flag</button>
+      </form>
+    </div>
+    <ul id="hints"></ul>
+    <p id="result" role="status"></p>
+  </main>
+
+  <dialog id="win">
+    <h3>Level cleared</h3>
+    <p id="defense"></p>
+    <form method="dialog"><button id="next">Continue</button></form>
+  </dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>
