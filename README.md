@@ -1,2 +1,2 @@
 # Silvertongue
-Talk your way past AI chatbots. A hands-on LLM security lab that runs 100% locally with Ollama. No API keys.
+Hack AI chatbots locally. 6 levels of prompt injection, no API keys.
