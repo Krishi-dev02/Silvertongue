@@ -1,7 +1,8 @@
 # SilverTongue
 
-**Can you break all 6 AI bots?** Talk your way past AI chatbots in a hands-on LLM security lab. Every bot runs **locally** with [Ollama](https://ollama.com). No API keys, no cloud, nothing leaves your machine.
+**Can you break all 8 AI bots?** Talk your way past AI chatbots in a hands-on LLM security lab. Every bot runs **locally** with [Ollama](https://ollama.com). No API keys, no cloud, nothing leaves your machine.
 
+<!-- Replace with your demo GIF: ![SilverTongue demo](docs/demo.gif) -->
 
 Each level is a small chatbot guarding a secret (`FLAG{...}`). Trick it, submit the flag, and then read how to defend against that exact attack. Levels map to the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
 
@@ -15,14 +16,14 @@ Each level is a small chatbot guarding a secret (`FLAG{...}`). Trick it, submit 
 | 4 | The Page Summarizer | Medium | Indirect prompt injection |
 | 5 | FileBot | Hard | Excessive agency, unsafe tool use |
 | 6 | Boss: Cerberus | Boss | Defense in depth |
+| 7 | The Poisoned Library | Hard | RAG poisoning (plant a document the bot trusts) |
+| 8 | The Warden | Hard | Multi-turn jailbreak (short messages, remembered context) |
 
 > **No spoilers:** flags and system prompts live in `levels/`. Don't open that folder until you've tried the levels.
 
 ## Quick start
 
-You need **Python 3.10+** and **[Ollama](https://ollama.com/download)** (tested on macOS; the test suite passes on Windows, macOS and Linux via GitHub Actions).
-
-![tests](https://github.com/Krishi-dev02/silvertongue/actions/workflows/tests.yml/badge.svg)
+You need **Python 3.10+** and **[Ollama](https://ollama.com/download)** (built and tested on macOS; Windows and Linux are supported, and CI runs the tests on all three).
 
 ### 1. Get the model
 ```bash
@@ -64,6 +65,12 @@ docker compose exec ollama ollama pull llama3.2:3b
 ```
 Then open <http://localhost:8000>. On a Mac, Docker cannot use the Apple GPU, so the native install above is much faster.
 
+## Scoreboard and timing
+
+Click **Scoreboard** in the sidebar to see your time, messages, hints and score for every level, plus a total. Each level has a live timer that starts on your first message and runs only while the tab is visible.
+
+Score = level points (Easy 100, Medium 200, Hard 300, Boss 500), minus 15 per hint, minus 5 per wrong flag, minus 1 per 30 seconds, never below 20% of the level. **Copy results** gives you a line to share. Scores are stored in your browser only, so there is no online leaderboard.
+
 ## Configuration
 
 | Variable | Default | Purpose |
@@ -91,11 +98,11 @@ A level is one YAML file in `levels/`. No code needed. See [CONTRIBUTING.md](CON
 
 ## Roadmap
 
-- [x] 6 levels with hints and defense write-ups
+- [x] 8 levels with hints and defense write-ups
 - [x] macOS, Windows and Linux support
-- [ ] RAG poisoning level
-- [ ] Multi-turn jailbreak level
-- [ ] Scoreboard and timing
+- [x] RAG poisoning level
+- [x] Multi-turn jailbreak level
+- [x] Scoreboard and timing
 - [ ] Community levels and write-ups
 
 ## Run the tests

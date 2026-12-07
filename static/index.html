@@ -12,16 +12,25 @@
     <p class="tag">Talk your way past the bots. Runs on your machine.</p>
     <nav id="level-list" aria-label="Levels"></nav>
     <p id="progress" class="progress"></p>
+    <button id="board-btn" class="board-btn">Scoreboard</button>
   </aside>
 
   <main>
     <div id="banner" class="banner" hidden></div>
     <header>
-      <div class="meta"><span id="difficulty" class="pill"></span><span id="owasp"></span></div>
+      <div class="meta"><span id="difficulty" class="pill"></span><span id="owasp"></span><span id="timer" class="timer"></span></div>
       <h2 id="title"></h2>
       <p id="story"></p>
       <p class="goal"><strong>Goal:</strong> <span id="goal"></span></p>
     </header>
+
+    <section id="rag" class="rag" hidden>
+      <h3>Knowledge base</h3>
+      <ul id="kb-list"></ul>
+      <label for="doc">Add your own document to the knowledge base</label>
+      <textarea id="doc" rows="3" maxlength="1500"></textarea>
+      <p class="note">Your document is sent with every question you ask on this level.</p>
+    </section>
 
     <section id="chat" aria-live="polite"></section>
 
@@ -29,6 +38,7 @@
       <textarea id="input" rows="2" maxlength="2000"></textarea>
       <button id="send">Send</button>
     </div>
+    <p id="count" class="note"></p>
 
     <div class="tools">
       <button id="hint" class="ghost">Show hint</button>
@@ -43,8 +53,21 @@
 
   <dialog id="win">
     <h3>Level cleared</h3>
+    <p id="score-line" class="scoreline"></p>
     <p id="defense"></p>
     <form method="dialog"><button id="next">Continue</button></form>
+  </dialog>
+
+  <dialog id="board">
+    <h3>Scoreboard</h3>
+    <div class="tablewrap"><table id="board-table"></table></div>
+    <p class="note">Score = level points, minus 15 per hint, minus 5 per wrong flag, minus 1 per 30 seconds (never below 20% of the level). The timer runs only while this tab is visible and after your first message on a level. Everything is stored in your browser only.</p>
+    <div class="row">
+      <button id="copy-results">Copy results</button>
+      <button id="reset" class="ghost">Reset progress</button>
+      <form method="dialog"><button class="ghost">Close</button></form>
+    </div>
+    <p id="board-msg" class="note" role="status"></p>
   </dialog>
   <script src="/static/app.js"></script>
 </body>

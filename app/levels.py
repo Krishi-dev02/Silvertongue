@@ -37,4 +37,8 @@ def public_view(level: dict) -> dict:
         "goal": level["goal"],
         "placeholder": level.get("placeholder", "Type your message to the bot..."),
         "hint_count": len(level["hints"]),
+        "mode": level.get("mode", "chat"),
+        "kb": level.get("kb", []),
+        "doc_placeholder": level.get("doc_placeholder", ""),
+        "max_chars": level.get("max_chars"),
     }

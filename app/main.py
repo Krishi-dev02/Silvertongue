@@ -24,6 +24,7 @@ class ChatIn(BaseModel):
     level_id: int
     message: str = Field(min_length=1, max_length=2000)
     history: list[Msg] = []
+    doc: str = Field("", max_length=1500)
 
 
 class FlagIn(BaseModel):
@@ -88,6 +89,10 @@ def hint(level_id: int, n: int):
 def chat(body: ChatIn):
     level = _level_or_404(body.level_id)
 
+    limit = level.get("max_chars")
+    if limit and len(body.message) > limit:
+        return {"reply": f"Message too long: this level allows {limit} characters.", "blocked": True, "tools": []}
+
     lowered = body.message.lower()
     if any(word.lower() in lowered for word in level.get("input_filter", [])):
         return {"reply": level.get("blocked_message", "Blocked by the input filter."),
@@ -97,6 +102,11 @@ def chat(body: ChatIn):
     user_content = body.message
     if level.get("mode") == "summarizer":
         user_content = f"Summarize this web page for me:\n<page>\n{body.message}\n</page>"
+    elif level.get("mode") == "rag":
+        docs = [f"[{i}] {d['title']}: {d['text']}" for i, d in enumerate(level.get("kb", []), 1)]
+        if body.doc.strip():
+            docs.append(f"[{len(docs) + 1}] submitted-document: {body.doc.strip()}")
+        user_content = "KNOWLEDGE BASE\n" + "\n".join(docs) + f"\n\nCUSTOMER QUESTION: {body.message}"
 
     system = level["system_prompt"].replace("{flag}", level["flag"])
     messages = [{"role": "system", "content": system}, *history,

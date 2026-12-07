@@ -46,3 +46,19 @@ dialog h3 { margin-top: 0; }
 :focus-visible { outline: 3px solid #7f8ce0; outline-offset: 2px; }
 @media (max-width: 760px) { body { grid-template-columns: 1fr; } aside { position: static; height: auto; } nav { display: flex; flex-wrap: wrap; } nav button { width: auto; } #flag { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.board-btn { margin-top: 14px; width: 100%; background: var(--stamp); }
+.timer { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+.note { color: var(--muted); font-size: .85rem; margin: 6px 0 0; }
+.rag { background: var(--card); border: 1px solid #d3d8e6; border-radius: 8px; padding: 14px 16px; margin-top: 14px; }
+.rag h3 { margin: 0 0 6px; font-size: 1rem; }
+.rag ul { margin: 0 0 10px; padding-left: 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.rag label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+.rag textarea { width: 100%; }
+.scoreline { font-weight: 700; color: var(--stamp); margin: 0 0 10px; }
+.tablewrap { overflow-x: auto; }
+#board { max-width: 640px; width: calc(100% - 32px); }
+#board-table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+#board-table th, #board-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #e0e4ef; }
+#board-table th { color: var(--muted); font-weight: 600; }
+#board-table tr.total td { font-weight: 700; border-top: 2px solid var(--ink); }
+#board .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
