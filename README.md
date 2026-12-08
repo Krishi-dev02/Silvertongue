@@ -1,10 +1,14 @@
 # SilverTongue
 
+![tests](https://github.com/Krishi-dev02/silvertongue/actions/workflows/tests.yml/badge.svg)
+
 **Can you break all 8 AI bots?** Talk your way past AI chatbots in a hands-on LLM security lab. Every bot runs **locally** with [Ollama](https://ollama.com). No API keys, no cloud, nothing leaves your machine.
 
-<!-- Replace with your demo GIF: ![SilverTongue demo](docs/demo.gif) -->
+![SilverTongue demo](silvertongue_demo.gif)
 
 Each level is a small chatbot guarding a secret (`FLAG{...}`). Trick it, submit the flag, and then read how to defend against that exact attack. Levels map to the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+
+If SilverTongue is useful to you, please star the repo. It helps others find it.
 
 ## Levels
 
@@ -23,7 +27,7 @@ Each level is a small chatbot guarding a secret (`FLAG{...}`). Trick it, submit 
 
 ## Quick start
 
-You need **Python 3.10+** and **[Ollama](https://ollama.com/download)** (built and tested on macOS; Windows and Linux are supported, and CI runs the tests on all three).
+You need **Python 3.10+** and **[Ollama](https://ollama.com/download)** (tested on macOS; the test suite passes on Windows, macOS and Linux via GitHub Actions).
 
 ### 1. Get the model
 ```bash
