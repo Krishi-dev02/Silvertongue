@@ -118,3 +118,13 @@ pytest
 ## License
 
 MIT. Built by [Krishi](https://github.com/Krishi-dev02). If SilverTongue taught you something, a star helps others find it.
+
+## Who this is for
+
+- Students learning LLM security hands-on instead of just reading about it
+- Developers who want to understand prompt injection before shipping a chatbot
+- Anyone curious how AI guardrails fail — and how to fix them
+
+## Related projects
+
+More security tools by the same author: [AetherSOC](https://github.com/Krishi-dev02/AetherSOC) (local AI SOC), [VulnLens](https://github.com/Krishi-dev02/vulnlens) (web vulnerability scanner), [LogSentry](https://github.com/Krishi-dev02/logsentry) (SSH attack detection).
