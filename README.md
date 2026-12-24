@@ -107,7 +107,7 @@ A level is one YAML file in `levels/`. No code needed. See [CONTRIBUTING.md](CON
 - [x] RAG poisoning level
 - [x] Multi-turn jailbreak level
 - [x] Scoreboard and timing
-- [ ] Community levels and write-ups
+- [x] Community levels and write-ups — see `CONTRIBUTING.md` and `community/`
 
 ## Run the tests
 ```bash
