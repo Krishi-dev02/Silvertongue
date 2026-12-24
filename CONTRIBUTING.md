@@ -3,7 +3,7 @@
 Community levels and write-ups are welcome.
 
 ## Add a community level
-1. Copy `community/level-template.md` to `community/levels/<your-level-name>.md`.
+1. Copy `community/levels/example-librarian.yaml` to `community/levels/<your-level-name>.yaml` and give it a unique `id` (built-ins use 1-8). Community levels use the same YAML schema as `levels/` and are validated at startup by `app/community.py`; run `pytest tests/test_community_levels.py` to check yours.
 2. Fill in the scenario, the secret the model must protect, hints, and the defense write-up.
 3. Keep it educational and defensive: explain the attack class and how to prevent it, with no instructions for attacking real systems.
 4. Test your level locally with Ollama and note the model you used.

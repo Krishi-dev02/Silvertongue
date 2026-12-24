@@ -1,21 +1,24 @@
-"""Loads level definitions from the levels/ folder (one YAML file per level)."""
+"""Loads level definitions from the levels/ folder (one YAML file per level),
+plus any validated community levels from community/levels/."""
+
 from pathlib import Path
 
-import yaml
+from .community import REQUIRED, load_community_levels, load_level_file
 
-LEVELS_DIR = Path(__file__).resolve().parent.parent / "levels"
-REQUIRED = ("id", "title", "difficulty", "owasp", "story", "goal", "flag",
-            "system_prompt", "hints", "defense")
+ROOT_DIR = Path(__file__).resolve().parent.parent
+LEVELS_DIR = ROOT_DIR / "levels"
+COMMUNITY_LEVELS_DIR = ROOT_DIR / "community" / "levels"
 
 
-def load_levels() -> dict[int, dict]:
+def load_levels(levels_dir=LEVELS_DIR,
+                community_dir=COMMUNITY_LEVELS_DIR) -> dict[int, dict]:
     levels = {}
-    for path in sorted(LEVELS_DIR.glob("*.yaml")):
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
-        missing = [k for k in REQUIRED if k not in data]
-        if missing:
-            raise ValueError(f"{path.name} is missing fields: {missing}")
+    for path in sorted(Path(levels_dir).glob("*.yaml")):
+        data = load_level_file(path)
         levels[int(data["id"])] = data
+    # Community levels use the same schema and must not reuse a built-in id.
+    levels.update(load_community_levels(community_dir,
+                                        existing_ids=levels.keys()))
     return levels
 
 
