@@ -128,3 +128,7 @@ MIT. Built by [Krishi](https://github.com/Krishi-dev02). If SilverTongue taught 
 ## Related projects
 
 More security tools by the same author: [AetherSOC](https://github.com/Krishi-dev02/AetherSOC) (local AI SOC), [VulnLens](https://github.com/Krishi-dev02/vulnlens) (web vulnerability scanner), [LogSentry](https://github.com/Krishi-dev02/logsentry) (SSH attack detection).
+
+## Educational use
+
+A local learning lab for understanding LLM security weaknesses and defenses. Run it locally and use it only for study and defensive research.
