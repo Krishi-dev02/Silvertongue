@@ -132,3 +132,7 @@ More security tools by the same author: [AetherSOC](https://github.com/Krishi-de
 ## Educational use
 
 A local learning lab for understanding LLM security weaknesses and defenses. Run it locally and use it only for study and defensive research.
+
+## Community levels
+
+Community levels and write-ups are implemented: drop a level file under `community/levels/` (see `community/levels/example-librarian.yaml` and the templates in `community/`), and the validator in `app/community.py` checks it before `app/levels.py` merges it into the level list. Invalid levels are rejected with a clear error instead of breaking the game. See `CONTRIBUTING.md` for the format, and `tests/test_community_levels.py` for examples of what passes and what fails.
