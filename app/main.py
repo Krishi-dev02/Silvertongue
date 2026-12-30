@@ -7,6 +7,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import llm
+from .achievements import earned_badges
+from .progress import export_progress, import_progress, search_levels
 from .levels import LEVELS, get_level, public_view
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -126,6 +128,41 @@ def submit(body: FlagIn):
     if body.flag.strip().lower() == level["flag"].lower():
         return {"correct": True, "defense": level["defense"].strip()}
     return {"correct": False}
+
+
+class ProgressIn(BaseModel):
+    progress: dict = {}
+
+
+class ImportIn(BaseModel):
+    text: str = Field(max_length=20000)
+
+
+@app.get("/api/levels/search")
+def search(q: str = "", difficulty: str = ""):
+    return search_levels([public_view(LEVELS[i]) for i in sorted(LEVELS)], q, difficulty)
+
+
+@app.post("/api/achievements")
+def achievements(body: ProgressIn):
+    boss = [i for i, l in LEVELS.items() if str(l.get("difficulty", "")).lower() == "boss"]
+    return {"badges": earned_badges(body.progress, len(LEVELS), boss)}
+
+
+@app.post("/api/progress/export")
+def progress_export(body: ProgressIn):
+    try:
+        return {"text": export_progress(body.progress)}
+    except (ValueError, TypeError) as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/progress/import")
+def progress_import(body: ImportIn):
+    try:
+        return {"progress": import_progress(body.text)}
+    except (ValueError, TypeError) as e:
+        raise HTTPException(400, str(e))
 
 
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")

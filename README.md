@@ -108,6 +108,9 @@ A level is one YAML file in `levels/`. No code needed. See [CONTRIBUTING.md](CON
 - [x] Multi-turn jailbreak level
 - [x] Scoreboard and timing
 - [x] Community levels and write-ups — see `CONTRIBUTING.md` and `community/`
+- [x] Achievement badges (`/api/achievements`)
+- [x] Progress export/import as JSON (`/api/progress/export`, `/api/progress/import`)
+- [x] Level search and difficulty filter (`/api/levels/search`)
 
 ## Run the tests
 ```bash
